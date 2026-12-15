@@ -8,8 +8,16 @@ Contributions are welcome through the official repository:
 
 1. Create a GitHub fork only for preparing your contribution.
 2. Do not publish releases, packages, compiled JARs, or standalone distributions from the fork.
-3. Make a focused change and test it locally with `./gradlew build` or `gradlew.bat build` on Windows.
+3. Make a focused change and test it locally with `bun run build`.
 4. Submit the change as a pull request to the official repository.
+
+## Local development
+
+Install JDK 25 and Bun, then run `bun install --frozen-lockfile` from the repository root.
+
+- `bun run client` starts the Minecraft 26.4 Fabric development client.
+- `bun run test` runs the unit tests. `bun run build` also builds the JAR in `build/libs`.
+- `bun run release` opens the interactive release tool for maintainers.
 
 ## Contribution license
 

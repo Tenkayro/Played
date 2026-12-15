@@ -40,14 +40,14 @@ public abstract class TitleScreenMixin extends Screen {
 	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void played$beginTextLayout(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo info) {
+	private void played$beginTextLayout(GuiGraphicsExtractor context, CallbackInfo info) {
 		TitleScreenTextLayout.beginFrame(this.height);
 	}
 
 	@Inject(method = "extractRenderState", at = @At("RETURN"))
-	private void played$renderAllTime(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo info) {
+	private void played$renderAllTime(GuiGraphicsExtractor context, CallbackInfo info) {
 		if (!PlayedConfig.shouldShowTotalPlaytime()) {
-			if (this.played$playtimeButton != null) this.played$playtimeButton.visible = false;
+			if (this.played$playtimeButton != null) this.played$playtimeButton.setVisible(false);
 			TitleScreenTextLayout.endFrame();
 			return;
 		}
@@ -65,7 +65,7 @@ public abstract class TitleScreenMixin extends Screen {
 			this.played$playtimeButton.setX(x);
 			this.played$playtimeButton.setY(y);
 			this.played$playtimeButton.setWidth(textWidth);
-			this.played$playtimeButton.visible = alphaInt > 0 && textWidth > 0;
+			this.played$playtimeButton.setVisible(alphaInt > 0 && textWidth > 0);
 			this.played$playtimeButton.active = alpha >= 0.95F;
 		}
 		if (alphaInt > 0) {
@@ -73,7 +73,7 @@ public abstract class TitleScreenMixin extends Screen {
 			context.text(this.font, java.util.Objects.requireNonNull(text), x, y, color, true);
 			if (this.played$playtimeButton != null && this.played$playtimeButton.active
 				&& (this.played$playtimeButton.isFocused()
-					|| (mouseX >= x && mouseX < x + textWidth && mouseY >= y && mouseY < y + 9))) {
+					|| this.played$playtimeButton.isMouseOver(context.mouseX(), context.mouseY()))) {
 				context.horizontalLine(x, x + textWidth - 1, y + 9, color);
 			}
 		}
@@ -87,7 +87,6 @@ public abstract class TitleScreenMixin extends Screen {
 		}
 
 		float fadeProgress = (float)(Util.getMillis() - this.fadeInStart) / 2000.0F;
-		fadeProgress = Mth.clamp(fadeProgress, 0.0F, 1.0F);
 		return Mth.clampedMap(fadeProgress, 0.5F, 1.0F, 0.0F, 1.0F);
 	}
 }

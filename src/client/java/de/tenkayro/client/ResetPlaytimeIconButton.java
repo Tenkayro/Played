@@ -31,10 +31,10 @@ public final class ResetPlaytimeIconButton extends AbstractButton {
 	}
 
 	@Override
-	protected void extractContents(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	protected void extractContents(@NonNull GuiGraphicsExtractor context) {
 		this.anchorTo(context.guiWidth(), context.guiHeight());
 		this.extractDefaultSprite(context);
-		int color = this.isHoveredOrFocused() ? RED_HOVERED : RED;
+		int color = this.isHighlighted() ? RED_HOVERED : RED;
 		context.centeredText(Minecraft.getInstance().font, Objects.requireNonNull(MESSAGE, "message"), this.getX() + this.width / 2, this.getY() + 6, color);
 	}
 

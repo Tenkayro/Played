@@ -22,7 +22,7 @@ public final class PlaytimeTextButton extends AbstractButton {
 
     @Override public void onPress(@NonNull InputWithModifiers input) { action.run(); }
 
-    @Override protected void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    @Override protected void extractContents(@NonNull GuiGraphicsExtractor graphics) {
         // The title-screen mixin draws the text after resolving other mods' bottom-left text.
     }
 

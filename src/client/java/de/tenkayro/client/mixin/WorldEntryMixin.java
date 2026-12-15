@@ -36,10 +36,7 @@ public abstract class WorldEntryMixin extends WorldSelectionList.Entry {
 	@Inject(method = "extractContent", at = @At("RETURN"))
 	private void played$renderWorldPlaytime(
 		GuiGraphicsExtractor context,
-		int mouseX,
-		int mouseY,
 		boolean hovered,
-		float tickDelta,
 		CallbackInfo info
 	) {
 		if (!PlayedConfig.shouldShowWorldPlaytime()) {

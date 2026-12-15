@@ -27,7 +27,7 @@ public abstract class PlayerTabOverlayMixin {
 	@Unique
 	private boolean played$footerModified;
 
-	@Inject(method = "extractRenderState", at = @At("HEAD"))
+	@Inject(method = "extractContents", at = @At("HEAD"))
 	private void played$addPlaytimeFooter(
 		GuiGraphicsExtractor graphics,
 		int width,
@@ -48,7 +48,7 @@ public abstract class PlayerTabOverlayMixin {
 		this.played$footerModified = true;
 	}
 
-	@Inject(method = "extractRenderState", at = @At("RETURN"))
+	@Inject(method = "extractContents", at = @At("RETURN"))
 	private void played$restoreFooter(
 		GuiGraphicsExtractor graphics,
 		int width,

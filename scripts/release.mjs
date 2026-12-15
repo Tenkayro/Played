@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const isWindows = process.platform === "win32";
-const gradleCommand = join(root, isWindows ? "gradlew.bat" : "gradlew");
+const gradleScript = join(root, isWindows ? "gradlew.bat" : "gradlew");
 const semverPattern = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
 let activeLogDirectory = null;
 let activeReleaseLog = null;
@@ -47,7 +47,7 @@ function initializeReleaseLog(details) {
     ...details,
     cwd: root,
     platform: `${process.platform} ${process.arch}`,
-    node: process.version,
+    bun: Bun.version,
     javaHome: details.env.JAVA_HOME || null,
     credentialsPresent: {
       modrinth: Boolean(details.env.MODRINTH_TOKEN),
@@ -135,10 +135,10 @@ function resolveJavaHome() {
     }
     const home = process.env.USERPROFILE;
     if (home) {
-      candidates.push(join(home, ".jdks", "jdk-25"), join(home, ".jdks", "jdk-21"));
+      candidates.push(join(home, ".jdks", "jdk-25"));
     }
   }
-  return candidates.find((candidate) => javaMajor(candidate) >= 17) || null;
+  return candidates.find((candidate) => javaMajor(candidate) >= 25) || null;
 }
 
 function releaseEnvironment() {
@@ -218,8 +218,8 @@ run.sequence = 1;
 
 async function runGradle(tasks, version, label, env, dryRun) {
   await run(
-    gradleCommand,
-    [...tasks, `-PreleaseVersion=${version}`, "--console=plain"],
+    isWindows ? gradleScript : "sh",
+    [...(isWindows ? [] : [gradleScript]), ...tasks, `-PreleaseVersion=${version}`, "--console=plain"],
     label,
     env,
     dryRun,

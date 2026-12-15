@@ -40,8 +40,8 @@ public final class PlayedHudEditorScreen extends Screen {
 
     private @NonNull Component toggleLabel() { return Component.translatable(enabled ? "played.hud.enabled" : "played.hud.disabled"); }
 
-    @Override public void extractRenderState(@NonNull GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(g, mouseX, mouseY, delta);
+    @Override public void extractRenderState(@NonNull GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
         g.centeredText(font, title, width / 2, 18, 0xFFF0DDFF);
         g.centeredText(font, Component.translatable("played.hud.hint"), width / 2, 32, 0xFFB9ADCB);
         g.centeredText(font, Component.translatable("played.hud.scale", scale), width / 2, height - 90, 0xFFB9ADCB);

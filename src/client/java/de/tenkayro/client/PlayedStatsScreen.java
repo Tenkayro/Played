@@ -67,7 +67,8 @@ public final class PlayedStatsScreen extends Screen {
         next = addRenderableWidget(Button.builder(Component.literal(">"), b -> {
             if (tab == 0) { chartWeekOffset = Math.max(0, chartWeekOffset - 1); } else { page++; }
         }).bounds(x + w - 36, height - 28, 36, 20).build());
-        previous.visible = next.visible = true;
+        previous.setVisible(true);
+        next.setVisible(true);
         addRenderableWidget(Button.builder(Component.translatable("played.done"), b -> onClose()).bounds(x + 40, height - 28, w - 80, 20).build());
     }
 
@@ -83,10 +84,10 @@ public final class PlayedStatsScreen extends Screen {
         }
     }
 
-    @Override public void extractRenderState(@NonNull GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(g, mouseX, mouseY, delta);
+    @Override public void extractRenderState(@NonNull GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
         g.centeredText(font, title, width / 2, 12, 0xFFF0DDFF);
-        if (tab == 0) overview(g, mouseX, mouseY); else list(g, mouseX, mouseY);
+        if (tab == 0) overview(g, g.mouseX(), g.mouseY()); else list(g, g.mouseX(), g.mouseY());
         @NonNull String foot = status.isEmpty() ? Component.translatable("played.history.note").getString() : status;
         g.centeredText(font, font.plainSubstrByWidth(foot, panelWidth()), width / 2, height - 67, 0xFFB9ADCB);
     }

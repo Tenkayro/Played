@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "played",
-	"version": "26.10.0",
+	"version": "26.11.0",
 	"name": "Played",
 	"description": "Tracks local playtime for singleplayer worlds and multiplayer servers with customizable HUD overlays, activity charts, session history, break reminders, milestones, and backup exports.",
 	"authors": ["Tenkayro"],
@@ -34,11 +34,11 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": "~26.3",
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*",
-		"yet_another_config_lib_v3": ">=3.9.7"
+		"yet_another_config_lib_v3": ">=3.9.12"
 	},
 	"suggests": {
 		"modmenu": "*"

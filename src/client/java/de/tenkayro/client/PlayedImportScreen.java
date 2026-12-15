@@ -61,8 +61,8 @@ public final class PlayedImportScreen extends Screen {
         if (files.size() == 1) path.setValue(Objects.requireNonNull(files.getFirst().toAbsolutePath().toString()));
     }
 
-    @Override public void extractRenderState(@NonNull GuiGraphicsExtractor g, int x, int y, float delta) {
-        super.extractRenderState(g, x, y, delta);
+    @Override public void extractRenderState(@NonNull GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
         g.centeredText(font, title, width / 2, 22, 0xFFF0DDFF);
         g.textWithWordWrap(font, status, 16, 48, width - 32, 0xFFD9CBE7);
         g.text(font, Component.translatable("played.import.path"), (width - Math.min(480, width - 32)) / 2, height / 2 - 25, 0xFFB9ADCB);

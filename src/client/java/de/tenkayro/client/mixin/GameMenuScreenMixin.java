@@ -19,12 +19,12 @@ public abstract class GameMenuScreenMixin extends Screen {
 	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void played$beginTextLayout(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo info) {
+	private void played$beginTextLayout(GuiGraphicsExtractor context, CallbackInfo info) {
 		TitleScreenTextLayout.beginFrame(this.height);
 	}
 
 	@Inject(method = "extractRenderState", at = @At("RETURN"))
-	private void played$renderIngamePlaytime(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo info) {
+	private void played$renderIngamePlaytime(GuiGraphicsExtractor context, CallbackInfo info) {
 		if (!PlayedConfig.shouldShowIngamePlaytime() || this.minecraft == null) {
 			TitleScreenTextLayout.endFrame();
 			return;

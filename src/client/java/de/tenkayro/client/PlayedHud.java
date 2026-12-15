@@ -6,7 +6,6 @@ import java.util.Objects;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -58,7 +57,7 @@ public final class PlayedHud {
 			&& minecraft.gui.screen() == null;
 	}
 
-	private static void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	private static void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		if ((!PlayedConfig.shouldShowHudPlaytime() && !peeking) || !canRender(minecraft)) {
 			return;
@@ -103,7 +102,7 @@ public final class PlayedHud {
 		return box;
 	}
 
-	private static void extractActionBar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	private static void extractActionBar(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		if (!PlayedConfig.shouldShowActionBarPlaytime() || !canRender(minecraft)) {
 			return;
@@ -116,7 +115,7 @@ public final class PlayedHud {
 		graphics.text(minecraft.font, text, x, y, 0xFFFFFFFF, true);
 	}
 
-	private static void extractScoreboard(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	private static void extractScoreboard(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		if (!PlayedConfig.shouldShowScoreboardPlaytime() || !canRender(minecraft)) {
 			return;

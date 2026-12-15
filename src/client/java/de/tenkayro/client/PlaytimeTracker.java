@@ -230,7 +230,7 @@ public final class PlaytimeTracker {
 				MILESTONE_TOAST, net.minecraft.network.chat.Component.translatable("played.milestone.title", milestone),
 				net.minecraft.network.chat.Component.literal(java.util.Objects.requireNonNull(name)));
 			if (PlayedConfig.shouldNotifySounds()) {
-				client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F));
+				client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_TOAST_CHALLENGE_COMPLETE));
 			}
 		}
 	}
@@ -246,7 +246,7 @@ public final class PlaytimeTracker {
 				BREAK_REMINDER_TOAST, net.minecraft.network.chat.Component.translatable("played.break_reminder.title"),
 				net.minecraft.network.chat.Component.translatable("played.break_reminder.message", currentMinutes));
 			if (PlayedConfig.shouldNotifySounds()) {
-				client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, 1.0F));
+				client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP)));
 			}
 		}
 	}

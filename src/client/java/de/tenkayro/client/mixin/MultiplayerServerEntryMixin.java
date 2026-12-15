@@ -102,10 +102,7 @@ public abstract class MultiplayerServerEntryMixin extends ServerSelectionList.En
 	@Inject(method = "extractContent", at = @At("RETURN"))
 	private void played$renderSortingReorderTooltip(
 		GuiGraphicsExtractor context,
-		int mouseX,
-		int mouseY,
 		boolean hovered,
-		float tickDelta,
 		CallbackInfo info
 	) {
 		if (PlayedConfig.getSortServerList() == PlayedConfig.SortMode.DISABLED) {
@@ -119,7 +116,7 @@ public abstract class MultiplayerServerEntryMixin extends ServerSelectionList.En
 			return;
 		}
 
-		if (this.played$showReorderTooltipUntilMillis > 0L && this.isMouseOver(mouseX, mouseY)) {
+		if (this.played$showReorderTooltipUntilMillis > 0L && this.isMouseOver(context.mouseX(), context.mouseY())) {
 			context.setComponentTooltipForNextFrame(
 				this.minecraft.font,
 				SORTING_PREVENTS_REORDER_TOOLTIP,
@@ -143,10 +140,7 @@ public abstract class MultiplayerServerEntryMixin extends ServerSelectionList.En
 	@Inject(method = "extractContent", at = @At("RETURN"))
 	private void played$renderServerPlaytime(
 		GuiGraphicsExtractor context,
-		int mouseX,
-		int mouseY,
 		boolean hovered,
-		float tickDelta,
 		CallbackInfo info
 	) {
 		if (!PlayedConfig.shouldShowServerPlaytime()) {

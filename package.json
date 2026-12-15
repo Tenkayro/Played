@@ -3,15 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "description": "Interactive release tooling for Played",
+  "packageManager": "bun@1.4.5",
   "scripts": {
-    "build": "gradlew.bat clean build",
-    "client": "gradlew.bat runClient",
-    "server": "gradlew.bat runServer",
-    "test": "gradlew.bat test",
-    "clean": "gradlew.bat clean",
-    "tasks": "gradlew.bat tasks --all",
-    "sources": "gradlew.bat genSources",
-    "release": "node scripts/release.mjs"
+    "build": "bun scripts/gradle.mjs clean build",
+    "client": "bun scripts/gradle.mjs runClient",
+    "server": "bun scripts/gradle.mjs runServer",
+    "test": "bun scripts/gradle.mjs test",
+    "clean": "bun scripts/gradle.mjs clean",
+    "tasks": "bun scripts/gradle.mjs tasks --all",
+    "sources": "bun scripts/gradle.mjs genSources",
+    "release": "bun scripts/release.mjs"
   },
   "dependencies": {
     "@clack/prompts": "^0.11.0"
