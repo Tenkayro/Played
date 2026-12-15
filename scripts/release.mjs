@@ -219,7 +219,13 @@ run.sequence = 1;
 async function runGradle(tasks, version, label, env, dryRun) {
   await run(
     isWindows ? gradleScript : "sh",
-    [...(isWindows ? [] : [gradleScript]), ...tasks, `-PreleaseVersion=${version}`, "--console=plain"],
+    [
+      ...(isWindows ? [] : [gradleScript]),
+      ...tasks,
+      `-PreleaseVersion=${version}`,
+      "--no-configuration-cache",
+      "--console=plain",
+    ],
     label,
     env,
     dryRun,

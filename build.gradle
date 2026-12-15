@@ -210,13 +210,6 @@ def validateRelease = tasks.register("validateRelease") {
 	}
 }
 
-def modrinthTask = tasks.named("modrinth", com.modrinth.minotaur.TaskModrinthUpload) {
-	dependsOn(tasks.named("build"))
-	if (isReleaseRequest) {
-		dependsOn(validateRelease)
-	}
-}
-
 def findPublishedModrinthVersion = {
 	String encodedProjectId = java.net.URLEncoder.encode(project.modrinth_project_id.toString(), "UTF-8")
 	String apiUrl = project.extensions.getByName("modrinth").apiUrl.get().replaceFirst('/+$', '')
@@ -245,9 +238,23 @@ def findPublishedModrinthVersion = {
 	}
 }
 
+def confirmedModrinthVersion = [value: null]
+def modrinthTask = tasks.named("modrinth", com.modrinth.minotaur.TaskModrinthUpload) {
+	dependsOn(tasks.named("build"))
+	if (isReleaseRequest) {
+		dependsOn(validateRelease)
+		onlyIf {
+			confirmedModrinthVersion.value = findPublishedModrinthVersion()
+			if (confirmedModrinthVersion.value != null) {
+				println ">>> Modrinth: Version ${modrinthVersionNumber} already exists (ID ${confirmedModrinthVersion.value.id}); upload skipped."
+			}
+			return confirmedModrinthVersion.value == null
+		}
+	}
+}
+
 def modrinthAttempts = [modrinthTask]
 def previousModrinthAttempt = modrinthTask
-def confirmedModrinthVersion = [value: null]
 [5, 15].eachWithIndex { retryDelaySeconds, index ->
 	def retryNumber = index + 2
 	def dependencyAttempt = previousModrinthAttempt
