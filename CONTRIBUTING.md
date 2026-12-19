@@ -15,7 +15,7 @@ Contributions are welcome through the official repository:
 
 Install JDK 25 and Bun, then run `bun install --frozen-lockfile` from the repository root.
 
-- `bun run client` starts the Minecraft 26.4 Fabric development client.
+- `bun run client` starts the Minecraft 26.4.1 Fabric development client.
 - `bun run test` runs the unit tests. `bun run build` also builds the JAR in `build/libs`.
 - `bun run release` opens the interactive release tool for maintainers.
 
